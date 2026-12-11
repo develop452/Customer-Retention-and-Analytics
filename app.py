@@ -68,7 +68,16 @@ page = st.sidebar.radio(
 )
 
 st.sidebar.divider()
-st.sidebar.info("Upload your customer CSV file to begin.")
+st.sidebar.markdown("""
+<div style="
+    background-color: #293765;
+    padding: 14px;
+    border-radius: 10px;
+    color: white;
+    font-size: 14px;">
+    📁 Upload your customer CSV file to begin.
+</div>
+""", unsafe_allow_html=True)
 
 # ---------------- HEADER ----------------
 st.markdown(
