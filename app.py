@@ -141,7 +141,7 @@ if file is not None:
         st.success(f"Successfully loaded {len(df):,} customer records.")
 
         # ---------------- CHURN COLUMN ----------------
-                churn_col = st.selectbox(
+        churn_col = st.selectbox(
             "Select the column that identifies churn",
             df.columns
         )
