@@ -141,22 +141,26 @@ if file is not None:
         st.success(f"Successfully loaded {len(df):,} customer records.")
 
         # ---------------- CHURN COLUMN ----------------
-        churn_col = st.selectbox(
+                churn_col = st.selectbox(
             "Select the column that identifies churn",
             df.columns
         )
+
         st.markdown("### 🔮 Predict Customer Churn")
 
-customer_index = st.selectbox(
-    "Select a customer to assess",
-    df.index,
-    format_func=lambda x: f"Customer {x + 1}"
-)
+        customer_index = st.selectbox(
+            "Select a customer to assess",
+            df.index,
+            format_func=lambda x: f"Customer {x + 1}"
+        )
 
-selected_customer = df.loc[customer_index]
+        selected_customer = df.loc[customer_index]
 
-st.write("### Selected Customer Details")
-st.dataframe(selected_customer.to_frame(), use_container_width=True)
+        st.write("### Selected Customer Details")
+        st.dataframe(
+            selected_customer.to_frame(),
+            use_container_width=True
+        )
 
         churned = (
             df[churn_col]
@@ -168,7 +172,6 @@ st.dataframe(selected_customer.to_frame(), use_container_width=True)
 
         churn_rate = churned.mean()
         retention_rate = 1 - churn_rate
-
         # ---------------- NAVIGATION PAGES ----------------
         if page == "Dashboard":
 
