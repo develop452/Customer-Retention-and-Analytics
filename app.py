@@ -9,21 +9,27 @@ st.set_page_config(
 )
 
 # ---------------- CUSTOM DESIGN ----------------
+
+# ---------------- CUSTOM DESIGN ----------------
 st.markdown("""
 <style>
 .stApp {
-    background-color: #F4F6FC;
+    background-color: #FFF2CC;
 }
+
+/* Sidebar */
 [data-testid="stSidebar"] {
-    background: linear-gradient(180deg, #101B3C, #25265B);
+    background: linear-gradient(180deg, #315B9A, #4778B8);
 }
 [data-testid="stSidebar"] * {
-    color: white !important;
+    color: #FFFFFF !important;
 }
+
+/* Main heading */
 .main-title {
     font-size: 36px;
     font-weight: 800;
-    color: #172554;
+    color: #315B9A;
     margin-bottom: 4px;
 }
 .subtitle {
@@ -31,27 +37,45 @@ st.markdown("""
     font-size: 16px;
     margin-bottom: 25px;
 }
+
+/* KPI cards */
 .metric-card {
-    background: white;
+    background: #FFFAEB;
     padding: 22px;
     border-radius: 14px;
-    border: 1px solid #E2E8F0;
-    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.05);
+    border: 1px solid #E8D69E;
+    box-shadow: 0 3px 12px rgba(49, 91, 154, 0.08);
 }
 .metric-label {
     color: #64748B;
     font-size: 14px;
 }
 .metric-value {
-    color: #172554;
+    color: #315B9A;
     font-size: 30px;
     font-weight: 800;
 }
+
+/* Section headings */
 .section-title {
-    color: #172554;
+    color: #315B9A;
+    border-left: 5px solid #E8C45A;
+    padding-left: 10px;
     font-size: 22px;
     font-weight: 700;
     margin-top: 22px;
+}
+
+/* Buttons */
+.stButton > button {
+    background-color: #315B9A;
+    color: white;
+    border-radius: 9px;
+    border: none;
+}
+.stButton > button:hover {
+    background-color: #4778B8;
+    color: white;
 }
 </style>
 """, unsafe_allow_html=True)
