@@ -145,6 +145,18 @@ if file is not None:
             "Select the column that identifies churn",
             df.columns
         )
+        st.markdown("### 🔮 Predict Customer Churn")
+
+customer_index = st.selectbox(
+    "Select a customer to assess",
+    df.index,
+    format_func=lambda x: f"Customer {x + 1}"
+)
+
+selected_customer = df.loc[customer_index]
+
+st.write("### Selected Customer Details")
+st.dataframe(selected_customer.to_frame(), use_container_width=True)
 
         churned = (
             df[churn_col]
