@@ -14,7 +14,7 @@ st.set_page_config(
 st.markdown("""
 <style>
 .stApp {
-    background-color: #FFF2CC;
+    background-color:  #F9E7B0;
 }
 
 /* Sidebar */
@@ -59,7 +59,7 @@ st.markdown("""
 /* Section headings */
 .section-title {
     color: #315B9A;
-    border-left: 5px solid #E8C45A;
+    border-left: 5px solid #D9A928;
     padding-left: 10px;
     font-size: 22px;
     font-weight: 700;
