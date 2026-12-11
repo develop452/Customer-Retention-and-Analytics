@@ -58,7 +58,17 @@ st.markdown("""
 
 # ---------------- SIDEBAR ----------------
 st.sidebar.markdown("# 📊 RetainIQ")
-st.sidebar.caption("Customer Intelligence Platform")
+st.sidebar.markdown("""
+<div style="
+    color: #DCE6FF;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    margin-top: 5px;
+">
+    Customer Intelligence Platform
+</div>
+""", unsafe_allow_html=True)
 st.sidebar.divider()
 
 st.sidebar.markdown("### Navigation")
