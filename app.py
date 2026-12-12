@@ -172,7 +172,7 @@ if file is not None:
         st.markdown("### 🔮 Predict Customer Churn")
         
         customer_options = ["All Customers"] + df.index.tolist()
-                customer_choice = st.selectbox(
+        customer_choice = st.selectbox(
             "Select a customer to assess",
             customer_options,
             format_func=lambda x: (
