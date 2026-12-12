@@ -1,5 +1,6 @@
 import pandas as pd
 import streamlit as st
+import plotly.express as px
 # ---------------- PAGE CONFIG ----------------
 st.set_page_config(
     page_title="Customer Retention Analytics",
@@ -194,7 +195,44 @@ if file is not None:
             col2.metric("Churned Customers", f"{churned_customers:,}")
             col3.metric("Churn Rate", f"{churn_rate:.1%}")
             col4.metric("Retention Rate", f"{retention_rate:.1%}")
+                        # -------- CHURN VS RETENTION CHART --------
+            st.markdown("### 📊 Customer Retention Overview")
 
+            chart_data = pd.DataFrame({
+                "Customer Status": ["Churned", "Retained"],
+                "Customers": [churned_customers, retained_customers]
+            })
+
+            fig = px.pie(
+                chart_data,
+                names="Customer Status",
+                values="Customers",
+                hole=0.55,
+                color="Customer Status",
+                color_discrete_map={
+                    "Churned": "#D9A928",
+                    "Retained": "#315B9A"
+                }
+            )
+
+            fig.update_traces(
+                textinfo="label+percent",
+                textposition="inside",
+                marker=dict(line=dict(color="#FFFAEB", width=3))
+            )
+
+            fig.update_layout(
+                paper_bgcolor="#FFFAEB",
+                plot_bgcolor="#FFFAEB",
+                font=dict(color="#315B9A", size=14),
+                showlegend=True,
+                margin=dict(t=30, b=30, l=20, r=20)
+            )
+
+            st.plotly_chart(
+                fig,
+                use_container_width=True
+            )
         else:
             selected_customer = df.loc[customer_choice]
 
