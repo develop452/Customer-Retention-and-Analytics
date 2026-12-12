@@ -146,7 +146,79 @@ file = st.file_uploader(
 
 if file is not None:
     try:
-        df = pd.read_csv(file)
+                # -------- RETAINIQ PREMIUM LOADING ANIMATION --------
+
+        loading_placeholder = st.empty()
+
+        loading_placeholder.markdown("""
+        <style>
+        @keyframes retainiq-loading {
+            0% { transform: translateX(-110%); }
+            100% { transform: translateX(300%); }
+        }
+
+        .retainiq-loader {
+            background: #315B9A;
+            padding: 28px;
+            border-radius: 14px;
+            margin: 12px 0;
+        }
+
+        .retainiq-title {
+            color: #FFFFFF;
+            font-size: 25px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .retainiq-subtitle {
+            color: #F9E7B0;
+            font-size: 14px;
+            margin-bottom: 22px;
+        }
+
+        .retainiq-track {
+            background: #FFFFFF35;
+            height: 12px;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .retainiq-bar {
+            width: 35%;
+            height: 100%;
+            background: linear-gradient(
+                90deg, #D9A928, #FFE49A, #D9A928
+            );
+            border-radius: 20px;
+            animation: retainiq-loading 1.5s ease-in-out infinite;
+        }
+
+        .retainiq-footer {
+            color: #FFFFFF;
+            font-size: 12px;
+            margin-top: 16px;
+        }
+        </style>
+
+        <div class="retainiq-loader">
+            <div class="retainiq-title">✨ RetainIQ</div>
+            <div class="retainiq-subtitle">
+                Analysing Customer Data
+            </div>
+            <div class="retainiq-track">
+                <div class="retainiq-bar"></div>
+            </div>
+            <div class="retainiq-footer">
+                ◈ Reading customer records | Preparing insights...
+            </div>
+        </div>
+        """, unsafe_allow_html=True)
+
+        try:
+            df = pd.read_csv(file)
+        finally:
+            loading_placeholder.empty()
 
         if df.empty:
             st.warning("The uploaded CSV file is empty.")
