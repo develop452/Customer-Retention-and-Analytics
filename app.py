@@ -158,7 +158,17 @@ if file is not None:
             "Select the column that identifies churn",
             df.columns
         )
+        churned = (
+            df[churn_col]
+            .astype(str)
+            .str.strip()
+            .str.lower()
+            .isin(["1", "yes", "true", "churned"])
+        )
 
+        churn_rate = churned.mean()
+        retention_rate = 1 - churn_rate
+        # --------------- CUSTOMER SELECTION --------------
         st.markdown("### 🔮 Predict Customer Churn")
         
         customer_options = ["All Customers"] + df.index.tolist()
@@ -188,16 +198,7 @@ if file is not None:
                 selected_customer.to_frame(),
                 use_container_width=True
             )
-        churned = (
-            df[churn_col]
-            .astype(str)
-            .str.strip()
-            .str.lower()
-            .isin(["1", "yes", "true", "churned"])
-        )
-
-        churn_rate = churned.mean()
-        retention_rate = 1 - churn_rate
+        
         # ---------------- NAVIGATION PAGES ----------------
         if page == "Dashboard":
 
