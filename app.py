@@ -215,11 +215,18 @@ if file is not None:
         </div>
         """, unsafe_allow_html=True)
 
-        try:
-            df = pd.read_csv(file)
-        finally:
-            loading_placeholder.empty()
+                import time
 
+        loading_start = time.time()
+
+        df = pd.read_csv(file)
+
+        elapsed = time.time() - loading_start
+
+        if elapsed < 2.5:
+            time.sleep(2.5 - elapsed)
+
+        loading_placeholder.empty()
         if df.empty:
             st.warning("The uploaded CSV file is empty.")
             st.stop()
