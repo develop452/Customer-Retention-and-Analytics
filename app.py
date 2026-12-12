@@ -108,7 +108,7 @@ elif page == "Churn Analysis":
     st.title("📉 Churn Analysis")
     st.write("Analyse customer churn patterns.")
 
-st.sidebar.divider()
+    st.sidebar.divider()
     st.sidebar.markdown("""
 <div style="
     background-color: #315B9A;
