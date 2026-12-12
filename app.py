@@ -223,8 +223,8 @@ if file is not None:
 
         elapsed = time.time() - loading_start
 
-        if elapsed < 2.5:
-            time.sleep(2.5 - elapsed)
+        if elapsed < 1.5:
+            time.sleep(1.5 - elapsed)
 
         loading_placeholder.empty()
         if df.empty:
