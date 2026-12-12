@@ -95,6 +95,10 @@ st.sidebar.markdown("""
 """, unsafe_allow_html=True)
 st.sidebar.divider()
 st.sidebar.markdown("### Navigation")
+page = st.sidebar.radio(
+    "Go to",
+    ["Dashboard", "Customer Data", "Churn Analysis"]
+)
 
 if page == "Dashboard":
     st.title("📊 Customer Retention Dashboard")
