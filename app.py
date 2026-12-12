@@ -3,7 +3,7 @@ import streamlit as st
 import plotly.express as px
 # ---------------- PAGE CONFIG ----------------
 st.set_page_config(
-    page_title="Customer Retention Analytics",
+    page_title="Customer Retention & Analytics",
     page_icon="📊",
     layout="wide",
     initial_sidebar_state="expanded"
