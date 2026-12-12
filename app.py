@@ -96,11 +96,14 @@ st.sidebar.markdown("""
 st.sidebar.divider()
 
 st.sidebar.markdown("### Navigation")
-page = st.sidebar.radio(
-    "Go to",
-    ["Dashboard", "Customer Data", "Churn Analysis"]
-)
+if page == "Dashboard":
+    # Dashboard content
 
+elif page == "Customer Data":
+    # Customer data content
+
+elif page == "Churn Analysis":
+    # Churn analysis content
 st.sidebar.divider()
 st.sidebar.markdown("""
 <div style="
