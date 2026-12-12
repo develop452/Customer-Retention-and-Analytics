@@ -94,28 +94,34 @@ st.sidebar.markdown("""
 </div>
 """, unsafe_allow_html=True)
 st.sidebar.divider()
-
 st.sidebar.markdown("### Navigation")
+
 if page == "Dashboard":
-    # Dashboard content
+    st.title("📊 Customer Retention Dashboard")
+    st.write("View your customer retention overview.")
 
 elif page == "Customer Data":
-    # Customer data content
+    st.title("👥 Customer Data")
+    st.write("Explore your uploaded customer records.")
 
 elif page == "Churn Analysis":
-    # Churn analysis content
+    st.title("📉 Churn Analysis")
+    st.write("Analyse customer churn patterns.")
+
 st.sidebar.divider()
-st.sidebar.markdown("""
+    st.sidebar.markdown("""
 <div style="
-    background-color: #293765;
-    padding: 14px;
-    border-radius: 10px;
+    background-color: #315B9A;
+    padding: 12px;
+    border-radius: 9px;
     color: white;
-    font-size: 14px;">
-    📁 Upload your customer CSV file to begin.
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+">
+    📁 Upload your customer CSV file to begin
 </div>
 """, unsafe_allow_html=True)
-
 # ---------------- HEADER ----------------
 st.markdown(
     '<div class="main-title">Customer Retention Dashboard</div>',
