@@ -195,44 +195,150 @@ if file is not None:
             col2.metric("Churned Customers", f"{churned_customers:,}")
             col3.metric("Churn Rate", f"{churn_rate:.1%}")
             col4.metric("Retention Rate", f"{retention_rate:.1%}")
-                        # -------- CHURN VS RETENTION CHART --------
-            st.markdown("### 📊 Customer Retention Overview")
+                        # -------- RETAINIQ ANIMATED DASHBOARD --------
+            st.markdown("### ✨ Customer Retention Overview")
 
             chart_data = pd.DataFrame({
                 "Customer Status": ["Churned", "Retained"],
                 "Customers": [churned_customers, retained_customers]
             })
 
-            fig = px.pie(
-                chart_data,
-                names="Customer Status",
-                values="Customers",
-                hole=0.55,
-                color="Customer Status",
-                color_discrete_map={
-                    "Churned": "#D9A928",
-                    "Retained": "#315B9A"
-                }
-            )
+            chart_col1, chart_col2 = st.columns(2)
 
-            fig.update_traces(
-                textinfo="label+percent",
-                textposition="inside",
-                marker=dict(line=dict(color="#FFFAEB", width=3))
-            )
+            # -------- DONUT CHART --------
+            with chart_col1:
+                st.markdown("#### Customer Distribution")
 
-            fig.update_layout(
-                paper_bgcolor="#FFFAEB",
-                plot_bgcolor="#FFFAEB",
-                font=dict(color="#315B9A", size=14),
-                showlegend=True,
-                margin=dict(t=30, b=30, l=20, r=20)
-            )
+                fig_donut = px.pie(
+                    chart_data,
+                    names="Customer Status",
+                    values="Customers",
+                    hole=0.58,
+                    color="Customer Status",
+                    color_discrete_map={
+                        "Churned": "#D9A928",
+                        "Retained": "#315B9A"
+                    }
+                )
 
-            st.plotly_chart(
-                fig,
-                use_container_width=True
-            )            
+                fig_donut.update_traces(
+                    textinfo="label+percent",
+                    textposition="inside",
+                    marker=dict(
+                        line=dict(color="#FFFAEB", width=3)
+                    )
+                )
+
+                fig_donut.update_layout(
+                    paper_bgcolor="#FFFAEB",
+                    font=dict(color="#315B9A", size=13),
+                    margin=dict(t=20, b=20, l=10, r=10),
+                    showlegend=False
+                )
+
+                st.plotly_chart(
+                    fig_donut,
+                    use_container_width=True
+                )
+
+            # -------- ANIMATED BAR CHART --------
+            with chart_col2:
+                st.markdown("#### Animated Customer Comparison")
+
+                animation_data = []
+
+                for progress in [0, 25, 50, 75, 100]:
+                    for _, row in chart_data.iterrows():
+                        animation_data.append({
+                            "Progress": f"{progress}%",
+                            "Customer Status": row["Customer Status"],
+                            "Customers": int(
+                                row["Customers"] * progress / 100
+                            )
+                        })
+
+                animation_df = pd.DataFrame(animation_data)
+
+                fig_bar = px.bar(
+                    animation_df,
+                    x="Customer Status",
+                    y="Customers",
+                    color="Customer Status",
+                    animation_frame="Progress",
+                    animation_group="Customer Status",
+                    range_y=[
+                        0,
+                        max(1, int(max(churned_customers,
+                                       retained_customers) * 1.2))
+                    ],
+                    color_discrete_map={
+                        "Churned": "#D9A928",
+                        "Retained": "#315B9A"
+                    },
+                    text="Customers"
+                )
+
+                fig_bar.update_traces(
+                    textposition="outside"
+                )
+
+                fig_bar.update_layout(
+                    paper_bgcolor="#FFFAEB",
+                    plot_bgcolor="#FFFAEB",
+                    font=dict(color="#315B9A", size=13),
+                    margin=dict(t=20, b=30, l=20, r=20),
+                    showlegend=False,
+                    xaxis_title="Customer Status",
+                    yaxis_title="Number of Customers",
+                    transition=dict(
+                        duration=700,
+                        easing="cubic-in-out"
+                    ),
+                    updatemenus=[
+                        dict(
+                            type="buttons",
+                            showactive=False,
+                            buttons=[
+                                dict(
+                                    label="▶ Play",
+                                    method="animate",
+                                    args=[
+                                        None,
+                                        {
+                                            "frame": {
+                                                "duration": 700,
+                                                "redraw": True
+                                            },
+                                            "transition": {
+                                                "duration": 500
+                                            },
+                                            "fromcurrent": True
+                                        }
+                                    ]
+                                ),
+                                dict(
+                                    label="⏸ Pause",
+                                    method="animate",
+                                    args=[
+                                        [None],
+                                        {
+                                            "frame": {
+                                                "duration": 0,
+                                                "redraw": False
+                                            },
+                                            "mode": "immediate"
+                                        }
+                                    ]
+                                )
+                            ]
+                        )
+                    ]
+                )
+
+                st.plotly_chart(
+                    fig_bar,
+                    use_container_width=True
+                )                  
         else:
             selected_customer = df.loc[customer_choice]
 
