@@ -215,7 +215,7 @@ if file is not None:
         </div>
         """, unsafe_allow_html=True)
 
-                import time
+        import time
 
         loading_start = time.time()
 
