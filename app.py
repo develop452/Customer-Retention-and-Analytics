@@ -168,6 +168,8 @@ if file is not None:
 
         churn_rate = churned.mean()
         retention_rate = 1 - churn_rate
+                churned_customers = int(churned.sum())
+        retained_customers = len(df) - churned_customers
         # --------------- CUSTOMER SELECTION --------------
         st.markdown("### 🔮 Predict Customer Churn")
         
