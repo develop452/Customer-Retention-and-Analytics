@@ -161,19 +161,34 @@ if file is not None:
 
         st.markdown("### 🔮 Predict Customer Churn")
 
-        customer_index = st.selectbox(
-            "Select a customer to assess",
-            df.index,
-            format_func=lambda x: f"Customer {x + 1}"
-        )
+        
+customer_options = ["All Customers"] + df.index.tolist()
 
-        selected_customer = df.loc[customer_index]
+customer_choice = st.selectbox(
+    "Select a customer to assess",
+    customer_options,
+    format_func=lambda x: (
+        "All Customers"
+        if x == "All Customers"
+        else f"Customer {x + 1}"
+    )
+)
 
-        st.write("### Selected Customer Details")
-        st.dataframe(
-            selected_customer.to_frame(),
-            use_container_width=True
-        )
+if customer_choice == "All Customers":
+    st.write("### Overall Customer Details")
+    st.dataframe(df, use_container_width=True)
+
+    st.metric("Total Customers", f"{len(df):,}")
+    st.metric("Overall Churn Rate", f"{churned.mean():.1%}")
+
+else:
+    selected_customer = df.loc[customer_choice]
+
+    st.write("### Selected Customer Details")
+    st.dataframe(
+        selected_customer.to_frame(),
+        use_container_width=True
+    )
 
         churned = (
             df[churn_col]
